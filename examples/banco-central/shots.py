@@ -192,7 +192,7 @@ def s_sign(S):
                      hands=lambda t: [Vector((0.16, -0.46, 1.62 + 0.05 * math.sin(t * 7))), Vector((-0.2, -0.42, 1.5))]))
     b = man(1); b.act(S, P.stand((-2.0, -2.1, 0.1), yaw=math.radians(180 - 12), head=(-26, -8), seed=3,
                                  hands=lambda t: [Vector((0.3, -0.1, 0.9)), Vector((-0.24, -0.3, 1.5 + 0.12 * math.sin(t * 5)))]))
-    dc.camera(S, [(0, (-2.6, -5.9, 1.25), (0.25, -0.3, 2.75), 40), (None, (-0.9, -5.2, 2.0), (0.15, -0.3, 2.9), 46)], fstop=1.2, focus=(0.2, -0.3, 3.0))
+    dc.camera(S, [(0, (-2.6, -5.9, 1.25), (0.25, -0.3, 2.75), 40), (None, (-0.5, -6.0, 2.0), (0.65, -0.3, 2.7), 45)], fstop=1.2, focus=(0.9, -0.3, 2.9))
 
 
 # ================================================================ 11. they sell grass
@@ -274,6 +274,7 @@ def s_depth(S):
 def s_crawl(S):
     t = sets.tunnel(length=26.0, width=0.92, height=0.98, lamp_every=2.6)
     a = man(1); a.act(S, P.crawl([(0.02, 9.0, 0), (0.02, -2, 0)], speed=0.55, head_up=-58)); props.headlamp(a, energy=20)
+    dc.light('area', (0.34, 5.2, 0.75), 6, lin('#ffb878'), size=0.25, target=(0, 7.4, 0.5))
     dc.haze((0, 6, 0.5), (1.0, 14, 1.0), 0.07, (0.95, 0.8, 0.62))
     props.dust(S, (0, 6.5, 0.55), (0.8, 3.5, 0.7), 120, r=0.002, speed=0.04)
     dc.camera(S, [(0, (0.24, 6.0, 0.36), (0.0, 8.3, 0.46), 28), (None, (0.2, 4.95, 0.45), (0.0, 7.5, 0.47), 30)], fstop=1.2,
@@ -285,7 +286,7 @@ def s_lights(S):
     t = sets.tunnel(length=34.0, width=0.95, height=1.02, lamp_every=2.4)
     on = S.dur * 0.08
     for i, (bulb, light, m, y) in enumerate(t['lamps']):
-        ts = on + i * 0.09
+        ts = 0.0 if i == 0 else on + i * 0.09
         bsdf = m.node_tree.nodes.get('Principled BSDF').inputs['Emission Strength']
 
         def fn(tt, fr, ts=ts, light=light, bsdf=bsdf):
@@ -347,7 +348,7 @@ def s_avenue(S):
         for x in (-3.5, 0.0, 3.5):
             dc.box((0.14, 2.2, 0.012), (x, -10 + i * 4.5, 0.008), lane)
     cols = ['#c9ccd1', '#8a1d17', '#14355c', '#e0a41c', '#22252a', '#2d6a4f']
-    for i, (x, y0, v) in enumerate(((-5.2, 7, -9.0), (-1.75, 24, -11.0), (1.75, 8, 10.0), (5.2, -4, 8.5), (-5.2, 30, -9.0), (1.75, 32, 10.0), (-1.75, 48, -11.0), (5.2, 20, 8.5))):
+    for i, (x, y0, v) in enumerate(((-1.75, 16, -9.0), (-1.75, 40, -11.0), (1.75, 8, 10.0), (5.2, -4, 8.5), (-5.2, 30, -9.0), (1.75, 32, 10.0), (-1.75, 48, -11.0), (5.2, 20, 8.5))):
         c = vehicles.car(['sedan', 'hatch'][i % 2], lin(cols[i % 6]), at=(x, y0, 0), turn=90 if v > 0 else -90, beams=(v < 0 and i < 4))
         dc.move(S, c, [(0, (x, y0, 0)), (None, (x, y0 + v * S.dur, 0))])
     walls = ['#c4553a', '#3c7f86', '#d9c083', '#577a58', '#b0788a']
@@ -393,8 +394,8 @@ def s_friday(S):
         for z in range(5):
             lit = (i, z) in ((6, 1), (7, 1), (13, 3))
             dc.box((1.2, 0.06, 2.3), (x + 0.85, 11.98, 3.4 + z * 3.4), dc.glow('bank-lit', lin('#ffd08a'), 2.2) if lit else dark)
-    dc.box((34.4, 1.4, 0.5), (0, 11.4, 2.0), wall, bevel=0.06)
-    dc.text('BANCO CENTRAL DO BRASIL', (0, 10.66, 2.02), 0.85, dc.glow('bank-name', lin('#f2e6c8'), 2.5))
+    dc.box((34.4, 1.4, 0.5), (0, 11.4, 4.3), wall, bevel=0.06)
+    dc.text('BANCO CENTRAL DO BRASIL', (0, 10.66, 4.32), 0.95, dc.glow('bank-name', lin('#f2e6c8'), 2.5))
     for x in (-7, 7):
         dc.light('spot', (x, 7.5, 0.3), 700, lin('#ff5a2a'), size=0.1, spot=75, target=(x * 0.75, 11.8, 9), vol=1.5)
     for x in (-9.5, 9.5):
@@ -457,7 +458,7 @@ def s_break(S):
         warm.data.keyframe_insert('energy', frame=fr); beam.data.keyframe_insert('energy', frame=fr)
     S.every(fn)
     a = man(1)
-    a.act(S, lambda t: P.stand((hx, hy + 0.05, -1.75 + 0.62 * dc.ease((t - hit - 0.35) / 1.0)), yaw=math.radians(-12), head=(-8, 18 * math.sin(t * 2)), lean=4,
+    a.act(S, lambda t: P.stand((hx, hy + 0.05, -2.15 + 1.02 * dc.ease((t - hit - 0.3) / 1.0)), yaw=math.radians(-12), head=(-8, 18 * math.sin(t * 2)), lean=4,
                                hands=lambda tt: [Vector((0.42, -0.3, 1.45)), Vector((-0.42, -0.3, 1.45))])(t))
     props.headlamp(a, energy=30, beam=False)
     dc.light('area', (2.4, -2.2, 1.6), 45, lin('#ff9a50'), size=1.0, target=(0, -0.3, 0.2))
@@ -496,7 +497,7 @@ def s_notes(S):
     dc.light('area', (0.2, -1.2, 1.0), 5, lin('#ffb070'), size=0.8, target=(0, 0, 0.1))
     dc.world((0.002, 0.008, 0.012))
     props.dust(S, (0, 0, 0.3), (1.4, 0.8, 0.6), 90, r=0.0015, speed=0.02)
-    dc.camera(S, [(0, (0.95, -0.2, 0.42), (-0.02, -0.02, 0.1), 45), (None, (0.78, -0.45, 0.56), (-0.02, -0.08, 0.16), 48)], fstop=1.0,
+    dc.camera(S, [(0, (0.95, -0.2, 0.42), (-0.02, -0.02, 0.1), 45), (None, (1.02, -0.62, 0.72), (-0.02, -0.17, 0.2), 42)], fstop=1.0,
               focus=[(0, (0.0, -0.08, 0.08)), (None, (0.0, -0.2, 0.3))] if False else (0.0, -0.1, 0.12))
 
 
@@ -646,7 +647,7 @@ def s_cash(S):
 
 # ================================================================ 29. south on a transporter
 def s_truck(S):
-    sets.highway(S, scroll=18.0)
+    sets.highway(S, scroll=18.0, bush_near=False)
     g, cars = vehicles.transporter(at=(0, -1.9, 0))
 
     def bounce(t, fr):

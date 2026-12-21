@@ -1,0 +1,230 @@
+{
+ "title": "The Banco Central job",
+ "lead": 0.4,
+ "tail": 2.2,
+ "music_lufs": -27,
+ "music": [
+  {
+   "from": 0,
+   "mood": "dark"
+  },
+  {
+   "from": "three months earlier",
+   "mood": "pulse"
+  },
+  {
+   "from": "then comes",
+   "mood": "drive"
+  },
+  {
+   "from": "the tunnel took",
+   "mood": "end"
+  }
+ ],
+ "beds": [
+  {
+   "name": "room",
+   "from": 0,
+   "to": "in fortaleza",
+   "db": -30
+  },
+  {
+   "name": "city",
+   "from": "in fortaleza",
+   "to": "there is a hole",
+   "db": -32
+  },
+  {
+   "name": "room",
+   "from": "there is a hole",
+   "to": "the money has",
+   "db": -30
+  },
+  {
+   "name": "rain",
+   "from": "the money has",
+   "to": "three months earlier",
+   "db": -27
+  },
+  {
+   "name": "city",
+   "from": "three months earlier",
+   "to": "behind that",
+   "db": -28
+  },
+  {
+   "name": "room",
+   "from": "behind that",
+   "to": "they dig",
+   "db": -26
+  },
+  {
+   "name": "tunnel",
+   "from": "they dig",
+   "to": "under one",
+   "db": -24
+  },
+  {
+   "name": "rain",
+   "from": "under one",
+   "to": "they break",
+   "db": -22
+  },
+  {
+   "name": "room",
+   "from": "they break",
+   "to": "more than",
+   "db": -28
+  },
+  {
+   "name": "tunnel",
+   "from": "more than",
+   "to": "a hundred",
+   "db": -26
+  },
+  {
+   "name": "room",
+   "from": "a hundred",
+   "to": "then comes",
+   "db": -30
+  },
+  {
+   "name": "city",
+   "from": "then comes",
+   "to": "the cars head",
+   "db": -28
+  },
+  {
+   "name": "road",
+   "from": "the cars head",
+   "to": "and find",
+   "db": -24
+  },
+  {
+   "name": "rain",
+   "from": "the tunnel took",
+   "to": "the mistake took",
+   "db": -27
+  },
+  {
+   "name": "room",
+   "from": "the mistake took",
+   "db": -28
+  }
+ ],
+ "sfx": [
+  {
+   "at": 0.05,
+   "name": "boom",
+   "db": -9
+  },
+  {
+   "at": "in fortaleza+0.5",
+   "name": "click",
+   "db": -16
+  },
+  {
+   "at": "no alarm",
+   "name": "tick",
+   "db": -18
+  },
+  {
+   "at": "no door",
+   "name": "clang",
+   "db": -15
+  },
+  {
+   "at": "the money has",
+   "name": "riser",
+   "db": -20,
+   "off": -0.9
+  },
+  {
+   "at": "they put up",
+   "name": "thud",
+   "db": -16,
+   "off": 0.7
+  },
+  {
+   "at": "they dig",
+   "name": "dig",
+   "db": -11
+  },
+  {
+   "at": "they light",
+   "name": "click",
+   "db": -11
+  },
+  {
+   "at": "they light",
+   "name": "click",
+   "db": -15,
+   "off": 0.45
+  },
+  {
+   "at": "eighty metres",
+   "name": "count",
+   "db": -17
+  },
+  {
+   "at": "they break",
+   "name": "riser",
+   "db": -17,
+   "off": -1.6
+  },
+  {
+   "at": "through",
+   "name": "crash",
+   "db": -6
+  },
+  {
+   "at": "they take",
+   "name": "rustle",
+   "db": -13,
+   "off": 0.2
+  },
+  {
+   "at": "waiting",
+   "name": "rustle",
+   "db": -17
+  },
+  {
+   "at": "a hundred",
+   "name": "count",
+   "db": -13
+  },
+  {
+   "at": "by monday",
+   "name": "boom",
+   "db": -14,
+   "off": 0.6
+  },
+  {
+   "at": "and they pay",
+   "name": "rustle",
+   "db": -15,
+   "off": 0.3
+  },
+  {
+   "at": "the cars head",
+   "name": "engine",
+   "db": -16
+  },
+  {
+   "at": "police stop",
+   "name": "siren",
+   "db": -19
+  },
+  {
+   "at": "and find",
+   "name": "clang",
+   "db": -17
+  },
+  {
+   "at": "the mistake took",
+   "name": "boom",
+   "db": -11,
+   "off": 0.1
+  }
+ ]
+}
