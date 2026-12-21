@@ -161,7 +161,7 @@ def rubble(center, rx, ry, n, size=(0.02, 0.12), m=None, seed=2):
     return out
 
 
-def dust(S, center, size, n=250, r=0.004, speed=0.03, col=(1.0, 0.8, 0.55), strength=1.2, seed=5):
+def dust(S, center, size, n=250, r=0.004, speed=0.03, col=(1.0, 0.8, 0.55), strength=0.55, seed=5):
     """slow motes hanging in the air"""
     rnd = random.Random(seed)
     m = dc.glow(f'mote{col}{strength}', col, strength)
@@ -169,7 +169,7 @@ def dust(S, center, size, n=250, r=0.004, speed=0.03, col=(1.0, 0.8, 0.55), stre
     items = []
     for i in range(n):
         p = Vector([center[k] + rnd.uniform(-size[k] / 2, size[k] / 2) for k in range(3)])
-        o = dc.copy(proto, at=p, scale=r * rnd.uniform(0.3, 1.3))
+        o = dc.copy(proto, at=p, scale=r * rnd.uniform(0.25, 0.85))
         o.visible_shadow = False
         items.append((o, p, Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-0.3, 1))) * speed, rnd.random() * 9))
     bpy.data.objects.remove(proto)

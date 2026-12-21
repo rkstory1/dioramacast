@@ -1,0 +1,14 @@
+{
+  "_": "one grade for the whole film. Put a grade.json in a project to override any of these.",
+  "gain": [1.06, 1.04, 1.04],
+  "gamma": [1.08, 1.08, 1.1],
+  "lift": [0.0, 0.006, 0.012],
+  "shadows": [-0.012, 0.012, 0.028],
+  "highlights": [0.028, 0.004, -0.028],
+  "contrast": 0.22,
+  "saturation": 1.14,
+  "bloom": 0.55,
+  "bloom_at": 165,
+  "vignette": 0.34,
+  "grain": 2.6
+}

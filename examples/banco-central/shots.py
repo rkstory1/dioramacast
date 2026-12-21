@@ -67,12 +67,12 @@ def s_map(S):
 # ================================================================ 3. the city, the bank
 def _city(S, special=True, night=True, cars=45, **kw):
     c = city.City(OSM, radius=240)
-    sp = {'Banco Central do Brasil': (lin('#d92a1c'), 27)} if special else {}
+    sp = {'Banco Central do Brasil': (lin('#b8261a'), 27)} if special else {}
     names = c.build(night=night, special=sp, cars=cars, S=S, **kw)
     bank = names.get('Banco Central do Brasil', (Vector((55, -30, 0)), 27))
     if night:
         dc.world((0.002, 0.012, 0.02), 1.0, horizon=(0.012, 0.055, 0.07))
-        dc.light('sun', (0, 0, 100), 1.2, lin('#4f9fc4'), size=4, target=(30, 45, 40))
+        dc.light('sun', (0, 0, 100), 2.4, lin('#4f9fc4'), size=4, target=(30, 45, 40))
         dc.light('sun', (0, 0, 100), 0.35, lin('#ff9c5a'), size=4, target=(-60, -20, 40))
     else:
         dc.world((0.015, 0.05, 0.12), 0.7, horizon=(0.45, 0.22, 0.12))
@@ -84,7 +84,7 @@ def s_city_bank(S):
     c, b, h = _city(S)
     top = b + Vector((0, 0, h))
     dc.haze((0, 0, 30), (520, 520, 70), 0.0012, (0.6, 0.8, 0.9), 0.3)
-    props.rain(S, (b.x - 45, b.y - 75, 45), (90, 90, 70), 2400, length=2.6, speed=30, radius=0.035, strength=0.5)
+    props.rain(S, (b.x - 45, b.y - 75, 45), (90, 90, 70), 1100, length=2.0, speed=30, radius=0.024, strength=0.2)
     dc.camera(S, [(0, (b.x - 150, b.y - 175, 135), (b.x - 14, b.y + 8, 4), 42), (None, (b.x - 45, b.y - 105, 66), (b.x - 6, b.y, 14), 42)],
               fstop=0.12, focus=top, shake=0.001)
     S.label('tag', 'BANCO CENTRAL', 'the vault is inside', at='central', pos=[0.56, 0.2])
@@ -96,9 +96,9 @@ def s_look_down(S):
     props.scatter_notes((0, -0.3, 0), 1.3, 1.1, 30, seed=4)
     a = P.Person(skin='ca', hair='short04', outfit='male_elegantsuit01', shoes='shoes01', colour=lin('#1d2b3d'), mix=0.5, name='staff1')
     a.act(S, P.stand((-0.95, 0.15, 0), yaw=math.radians(68), head=(42, 4), lean=14, seed=1))
-    w = P.walk([(3.6, 0.2, 0), (0.98, -0.25, 0)], speed=1.25, stride=0.62, look=(38, 0))
+    w = P.walk([(2.2, -0.05, 0), (0.98, -0.25, 0)], speed=1.25, stride=0.62, look=(38, 0))
     b = P.Person(skin='br1', hair='short02', outfit='male_casualsuit02', colour=lin('#c9c4b4'), name='staff2')
-    total = (Vector((0.98, -0.25, 0)) - Vector((3.6, 0.2, 0))).length
+    total = (Vector((0.98, -0.25, 0)) - Vector((2.2, -0.05, 0))).length
     stand = P.stand((0.98, -0.25, 0), yaw=P.yaw_of((-0.98, -0.17)), head=(44, -6), lean=12, seed=5)
     b.act(S, lambda t: w(t) if t < total / 1.25 else stand(t))
     dc.haze((0, 0, 1.6), (8.8, 7.6, 3.4), 0.012)
@@ -138,7 +138,7 @@ def s_underneath(S):
     dc.haze((18, 3, 3), (60, 14, 9), 0.006)
     a = man(0); a.act(S, P.crawl([(33.0, 0.42, g['zb']), (-1, 0.42, g['zb'])], speed=0.5))
     props.rain(S, (20, -1, 5), (50, 8, 10), 1500, length=0.5, speed=11, radius=0.005, strength=0.35)
-    dc.camera(S, [(0, (31, -15, 6.5), (31, 0, 1.6), 32), (None, (31, -9.5, -2.2), (31.6, 0, -2.6), 38)], fstop=0.6, focus=(32, 0.4, -3.5))
+    dc.camera(S, [(0, (31, -14, 5.0), (31, 0, 0.8), 34), (None, (31, -7.0, -2.7), (31.4, 0, -3.1), 40)], fstop=0.6, focus=(32, 0.4, -3.5))
 
 
 # ================================================================ 8. the house, three months earlier
@@ -169,10 +169,10 @@ def s_route(S):
     S.every(fn)
     dc.light('point', house + Vector((0, 0, 16)), 3000, lin('#ffb030'), size=2)
     mid = (house + bp) / 2
-    dc.camera(S, [(0, (mid.x - 4, mid.y - 75, 205), (mid.x + 6, mid.y + 2, 0), 44), (None, (mid.x - 22, mid.y - 112, 125), (mid.x + 6, mid.y, 6), 46)],
+    dc.camera(S, [(0, (mid.x, mid.y - 85, 230), (mid.x - 6, mid.y + 2, 0), 40), (None, (mid.x - 14, mid.y - 140, 160), (mid.x - 5, mid.y, 6), 40)],
               fstop=0.1, focus=mid + Vector((0, 0, 14)), shake=0.001)
-    S.label('tag', 'THE RENTED HOUSE', 'Rua 25 de Março', at=0.1, pos=[0.2, 0.26])
-    S.label('tag', 'THE VAULT', 'about 80 m away', at=S.dur * 0.55, pos=[0.71, 0.66])
+    S.label('tag', 'THE RENTED HOUSE', 'Rua 25 de Março', at=0.1, pos=[0.24, 0.16])
+    S.label('tag', 'THE VAULT', 'about 80 m away', at=S.dur * 0.4, pos=[0.74, 0.82])
 
 
 # ================================================================ 10. the sign goes up
@@ -208,7 +208,7 @@ def s_grass(S):
 
 # ================================================================ 12. behind the door
 def s_room(S):
-    g = sets.work_room()
+    g = sets.work_room(energy=1.5)
     h = g['hole']
     a = man(2); a.act(S, P.walk([(-2.6, 1.7, 0), (-0.45, 0.85, 0)], speed=0.85, carry=True, look=(10, 0)) if False else
                       P.walk([(-0.35, 0.5, 0), (-2.7, 1.85, 0)], speed=0.95, carry=True))
@@ -241,8 +241,14 @@ def s_dig(S):
             o.location = Vector((0.05, 5.72, 0.6)) + v * d + Vector((0, 0, -4.9 * d * d)); o.keyframe_insert('location', frame=fr)
         S.every(fly)
     dc.haze((0, 3.5, 0.6), (1.2, 6.0, 1.2), 0.09, (0.9, 0.75, 0.6))
-    props.dust(S, (0, 5.0, 0.6), (0.9, 1.6, 0.9), 160, r=0.0025, speed=0.06)
-    dc.camera(S, [(0, (0.46, 3.15, 0.52), (-0.05, 5.4, 0.6), 30), (None, (-0.3, 3.75, 0.78), (0.08, 5.5, 0.56), 34)], fstop=1.0, focus=(0.0, 4.95, 0.7))
+    props.dust(S, (0, 5.0, 0.6), (0.9, 1.6, 0.9), 90, r=0.0012, speed=0.05)
+    # the near wall taken away: seen from the side, like a cut model, the pick swinging at the soil face
+    for o in [o for o in bpy.data.objects if o.name.startswith('side') and sum((o.matrix_world @ Vector(c)).x for c in o.bound_box) > 0]:
+        bpy.data.objects.remove(o)
+    dc.camera(S, [(0, (3.0, 4.2, 0.85), (0.0, 5.25, 0.58), 40), (None, (2.35, 4.85, 0.7), (0.0, 5.38, 0.6), 46)], fstop=1.2, focus=(0.0, 5.2, 0.6), shake=0.008)
+    dc.light('point', (-0.1, 5.75, 1.0), 16, lin('#ff9a40'), size=0.05, vol=2)
+    dc.light('area', (1.8, 4.2, 1.5), 14, lin('#ffc890'), size=0.8, target=(0, 5.2, 0.5))
+    dc.light('area', (1.2, 6.4, 0.3), 9, lin('#4fb0d0'), size=0.5, target=(0, 5.2, 0.6))
 
 
 # ================================================================ 14. four metres down
@@ -328,7 +334,7 @@ def s_eighty(S):
     b.follow(S, bag, lambda t: (Vector((22.0 - 0.45 * t - 0.2 + 0.85, 0.42, g['zb'] + 0.0)), (0, 0, 0.3)))
     dc.haze((18, 3, 3), (60, 14, 9), 0.004)
     dc.camera(S, [(0, (4.0, -16, 0.2), (7.0, 0, -1.2), 30), (None, (27.0, -16, 0.2), (30.0, 0, -1.2), 30)], fstop=0.8, focus=(17, 0.5, -3.6), shake=0.0015)
-    S.label('counter', '80', 'METRES OF TUNNEL', at=0.1, until=S.dur, start=0, suffix=' m', count=max(0.6, S.dur * 0.75), pos=[0.5, 0.83])
+    S.label('counter', '80', 'METRES OF TUNNEL', at=0.1, until=S.dur, start=0, suffix=' m', count=max(0.6, S.dur * 0.75), pos=[0.5, 0.2])
 
 
 # ================================================================ 19. the avenue above
@@ -407,25 +413,22 @@ def s_friday(S):
 
 # ================================================================ 21. through the floor
 def s_break(S):
-    v = sets.vault(hole=None, lit='night')
     hit = S.at('through')
     hx, hy, s = 0.0, -0.3, 0.95
+    sets.vault(hole=(hx, hy, s), lit='night', broken=False)     # the slab over the hole is built here, in pieces
     conc = dc.pbr('concrete_floor_worn_001', 2.2, tint=(0.55, 0.57, 0.58))
     edge = dc.noisy('broken', (0.12, 0.11, 0.1), (0.36, 0.33, 0.3), scale=12, bump=0.8)
-    for o in [o for o in bpy.data.objects if o.name.startswith('box') and abs(o.location.z + 0.15) < 0.01]:
-        bpy.data.objects.remove(o)
-    sets.floor_with_hole(9, 8, (hx, hy, s), conc)
     soil = dc.pbr('brown_mud_rocks_01', 1.2, tint=(0.9, 0.7, 0.5))
     sets.shaft(hx, hy, s, 1.7, soil, energy=0)
     warm = dc.light('point', (hx, hy, -0.7), 0.0, lin('#ffa04a'), size=0.08, vol=4)
     beam = dc.light('spot', (hx + 0.1, hy, -0.9), 0.0, lin('#fff0d0'), size=0.03, spot=34, target=(hx - 0.1, hy + 0.5, 3.0), vol=6)
     pieces = []
     r = random.Random(21)
-    n = 4
+    n = 5
     for i in range(n):
         for j in range(n):
-            c = dc.box((s / n * 1.02, s / n * 1.02, 0.16), (hx - s / 2 + (i + 0.5) * s / n, hy - s / 2 + (j + 0.5) * s / n, -0.08), conc, name='slabpiece')
-            dc.lumpy(c, 0.02, scale=8, sub=2, seed=i * 4 + j)
+            c = dc.box((s / n * 1.02, s / n * 1.02, 0.1), (hx - s / 2 + (i + 0.5) * s / n, hy - s / 2 + (j + 0.5) * s / n, -0.05), conc, name='slabpiece')
+            dc.lumpy(c, 0.045, scale=11, sub=3, seed=i * 4 + j)
             d = Vector((c.location.x - hx, c.location.y - hy, 0))
             vel = d * r.uniform(2.5, 4.5) + Vector((r.uniform(-.3, .3), r.uniform(-.3, .3), r.uniform(1.6, 3.6)))
             pieces.append((c, Vector(c.location), vel, Vector((r.uniform(-7, 7), r.uniform(-7, 7), r.uniform(-7, 7)))))
@@ -450,13 +453,14 @@ def s_break(S):
             p = p0 + vel * q + Vector((0, 0, -4.9 * q * q)); p.z = max(0.01, p.z) if d > 0 else -0.3
             o.location = p; o.keyframe_insert('location', frame=fr)
         k = dc.smooth(d / 0.25) if d > 0 else 0.0
-        warm.data.energy = 4 + 150 * k; beam.data.energy = 1400 * dc.smooth((d - 0.15) / 0.3)
+        warm.data.energy = 25 + 320 * k; beam.data.energy = 120 + 3200 * dc.smooth((d - 0.1) / 0.3)
         warm.data.keyframe_insert('energy', frame=fr); beam.data.keyframe_insert('energy', frame=fr)
     S.every(fn)
     a = man(1)
     a.act(S, lambda t: P.stand((hx, hy + 0.05, -1.75 + 0.62 * dc.ease((t - hit - 0.35) / 1.0)), yaw=math.radians(-12), head=(-8, 18 * math.sin(t * 2)), lean=4,
                                hands=lambda tt: [Vector((0.42, -0.3, 1.45)), Vector((-0.42, -0.3, 1.45))])(t))
     props.headlamp(a, energy=30, beam=False)
+    dc.light('area', (2.4, -2.2, 1.6), 45, lin('#ff9a50'), size=1.0, target=(0, -0.3, 0.2))
     dc.haze((0, 0, 1.2), (8.8, 7.6, 3.0), 0.03)
     props.dust(S, (0, -0.3, 0.6), (1.8, 1.8, 1.6), 260, r=0.004, speed=0.1)
     dc.camera(S, [(0, (1.9, -2.6, 0.55), (0.0, -0.25, 0.25), 32), (None, (1.45, -2.25, 1.0), (0.0, -0.25, 0.35), 34)], fstop=1.4, focus=(0, -0.4, 0.3), shake=0.012)
@@ -492,7 +496,7 @@ def s_notes(S):
     dc.light('area', (0.2, -1.2, 1.0), 5, lin('#ffb070'), size=0.8, target=(0, 0, 0.1))
     dc.world((0.002, 0.008, 0.012))
     props.dust(S, (0, 0, 0.3), (1.4, 0.8, 0.6), 90, r=0.0015, speed=0.02)
-    dc.camera(S, [(0, (0.62, -0.78, 0.46), (-0.02, 0.06, 0.07), 45), (None, (0.34, -0.72, 0.58), (-0.02, 0.0, 0.14), 50)], fstop=0.7,
+    dc.camera(S, [(0, (0.95, -0.2, 0.42), (-0.02, -0.02, 0.1), 45), (None, (0.78, -0.45, 0.56), (-0.02, -0.08, 0.16), 48)], fstop=1.0,
               focus=[(0, (0.0, -0.08, 0.08)), (None, (0.0, -0.2, 0.3))] if False else (0.0, -0.1, 0.12))
 
 
@@ -552,9 +556,17 @@ def s_sum(S):
 def s_gone(S):
     sets.vault(hole=(0, -0.3, 0.95), empty=True, lit='work')
     props.scatter_notes((0.3, 1.0, 0), 2.2, 1.4, 22, seed=12)
+    dc.light('spot', (-2.6, 0.6, 3.3), 260, lin('#ffc58a'), size=0.1, spot=70, target=(-1.2, 3.7, 0.8), vol=1.5)
     dc.haze((0, 0, 1.6), (8.8, 7.6, 3.4), 0.018)
     props.dust(S, (-2.6, 2.8, 1.2), (2.4, 1.0, 1.8), 90, r=0.003, speed=0.02, col=(0.7, 0.85, 1.0))
-    dc.camera(S, [(0, (-3.7, 0.9, 1.35), (-1.9, 3.7, 1.0), 30), (None, (-0.9, 0.6, 1.35), (0.9, 3.7, 1.0), 30)], fstop=1.0, focus=(-1.6, 3.4, 1.0))
+    # along the bare racks, lit low and warm from the side of the hole
+    dc.light('spot', (-1.6, -1.2, 2.2), 420, lin('#ffb870'), size=0.05, spot=70, target=(-4.3, 1.4, 1.0), vol=2.0)
+    dc.light('point', (-4.35, 1.2, 0.45), 14, lin('#ff9030'), size=0.05, vol=2)
+    for i, (x, y, z) in enumerate(((-3.7, 0.3, 0.0), (-3.55, 1.5, 0.0), (-4.05, 0.55, 0.87), (-4.0, 1.9, 1.52))):
+        props.bundle((x, y, z), turn=25 + i * 50)
+    props.scatter_notes((-3.3, 0.9, 0), 0.8, 1.5, 30, seed=26)
+    dc.light('area', (-2.2, 3.0, 3.4), 30, lin('#58b4d4'), size=1.0, target=(-4.1, 1.0, 1.0))
+    dc.camera(S, [(0, (-1.7, -1.5, 0.75), (-4.0, 0.3, 1.15), 32), (None, (-2.0, 0.3, 1.45), (-4.1, 2.0, 1.05), 34)], fstop=1.0, focus=(-3.9, 1.0, 1.0))
 
 
 # ================================================================ 27. a row of cars
@@ -661,7 +673,7 @@ def s_map_route(S):
 
 # ================================================================ 31. police
 def s_police(S):
-    sets.highway(S, scroll=0.0)
+    sets.highway(S, scroll=0.0, bush_near=False)
     for o in [o for o in bpy.data.objects if o.type == 'LIGHT' and o.data.type == 'SUN']:
         o.data.energy *= 0.3
     bpy.context.scene.world.node_tree.nodes.get('Background').inputs[1].default_value = 0.45

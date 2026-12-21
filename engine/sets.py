@@ -51,15 +51,18 @@ def shaft(cx, cy, s, depth, m, lit=True, col=None, energy=60, ladder=True):
             z += 0.28
 
 
-def vault(hole=(0.0, -0.3, 0.9), money=True, empty=False, lit='work', door=True, debris=True, seed=2):
+def vault(hole=(0.0, -0.3, 0.9), money=True, empty=False, lit='work', door=True, debris=True, seed=2, broken=True):
     """a strongroom 9 x 8 m. lit: 'work' (cool ceiling tubes), 'alarm' (dim red), 'night' (only the hole and a little)"""
     conc = dc.pbr('concrete_floor_worn_001', 2.2, tint=(0.55, 0.57, 0.58))
     wall = dc.pbr('concrete_wall_004', 2.6, tint=(0.42, 0.52, 0.55))
     edge = dc.noisy('broken', (0.12, 0.11, 0.1), (0.36, 0.33, 0.3), scale=12, bump=0.8)
     soil = dc.pbr('brown_mud_rocks_01', 1.2, tint=(0.9, 0.7, 0.5))
-    floor_with_hole(9, 8, hole, conc)
-    dc.box((9.4, 0.3, 4), (0, 4.15, 2), wall); dc.box((0.3, 8, 4), (-4.65, 0, 2), wall); dc.box((0.3, 8, 4), (4.65, 0, 2), wall)
     if hole:
+        floor_with_hole(9, 8, hole, conc)
+    else:
+        dc.box((9, 8, 0.3), (0, 0, -0.15), conc)
+    dc.box((9.4, 0.3, 4), (0, 4.15, 2), wall); dc.box((0.3, 8, 4), (-4.65, 0, 2), wall); dc.box((0.3, 8, 4), (4.65, 0, 2), wall)
+    if hole and broken:
         jagged_hole(hole[0], hole[1], hole[2], 0.0, edge, seed)
         shaft(hole[0], hole[1], hole[2], 1.7, soil, energy=90)
         if debris:
@@ -439,7 +442,8 @@ def cutaway(x0=-4.0, x1=44.0, depth=4.2, house_x=0.0, bank_x=36.0, night=True, t
     if night:
         dc.world((0.003, 0.014, 0.024), 1.0, horizon=(0.015, 0.06, 0.075))
         dc.light('sun', (0, 0, 20), 0.55, dc.lin('#5fb4d6'), size=2, target=(3, 6, 10))
-        dc.light('area', ((x0 + x1) / 2, -9, 3), 420, dc.lin('#d8e4ee'), size=14, target=((x0 + x1) / 2, 0, -3))
+        dc.light('area', ((x0 + x1) / 2, -9, 3), 1100, dc.lin('#d8e4ee'), size=14, target=((x0 + x1) / 2, 0, -3))
+        dc.light('area', ((x0 + x1) / 2, -5, -3.5), 160, dc.lin('#ffd2a0'), size=10, target=((x0 + x1) / 2, 1, -3.6), shadow=False)
         for sx in (a0 - 0.4, a1 + 0.4, x0 + 6):
             dc.cyl(0.09, 6.0, (sx, 3.0, 3.0), dc.mat('pole', (0.02, 0.02, 0.022), 0.5, metal=0.7))
             dc.sphere(0.2, (sx, 3.0, 6.1), dc.glow('sodium', dc.lin('#ffa53c'), 30))
@@ -458,7 +462,7 @@ def drive(S, cars, span=18.0):
     S.every(fn)
 
 
-def highway(S, scroll=16.0, length=260.0, seed=9, dawn=True):
+def highway(S, scroll=16.0, length=260.0, seed=9, dawn=True, bush_near=True):
     """an empty road at sunrise along +X; the ground and posts scroll toward -X so a parked truck looks fast"""
     r = random.Random(seed)
     dc.box((600, 9, 0.2), (0, 0, -0.1), dc.pbr('asphalt_02', 3.5, tint=(0.6, 0.6, 0.62), rough_mul=0.8, name='hw-road'))
@@ -479,6 +483,8 @@ def highway(S, scroll=16.0, length=260.0, seed=9, dawn=True):
     proto = dc.sphere(1, (0, 0, -100), leaf, seg=12); dc.lumpy(proto, 0.5, scale=1.7, sub=1)
     for i in range(130):
         y = r.choice([-1, 1]) * r.uniform(8, 60); s = r.uniform(0.5, 2.2) * (1.8 if r.random() < 0.08 else 1)
+        if not bush_near and -22 < y < 0:
+            y = -y
         o = dc.copy(proto, at=(0, y, s * 0.4), scale=(s, s, s * r.uniform(0.6, 1.1)))
         movers.append((o, r.uniform(0, length), y, length))
     bpy.data.objects.remove(proto)

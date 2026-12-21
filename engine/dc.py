@@ -46,6 +46,8 @@ class Shot:
 
     def at(self, cue):
         """seconds from the start of this shot for a spoken cue (or a number, returned as it is)"""
+        if cue is None:
+            return self.dur
         if isinstance(cue, (int, float)):
             return float(cue)
         return word_time(self.words, cue) - self.t0
@@ -473,7 +475,7 @@ def light(kind, at, energy, color=(1, 1, 1), size=0.2, target=None, spot=45, ble
 def lamp(at, col=None, energy=60, r=0.05, vol=1.0, shadow=True):
     """a bare bulb you can see, with its light"""
     col = col or lin('#ffb060')
-    sphere(r, at, glow(f'bulb{col}', col, 25), seg=10)
+    sphere(r, at, glow(f'bulb{col}', col, 25), seg=10).visible_shadow = False     # or the bulb swallows its own light
     l = light('point', at, energy, col, size=r * 1.2, vol=vol, shadow=shadow)
     return l
 
