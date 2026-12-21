@@ -420,7 +420,7 @@ def s_break(S):
     conc = dc.pbr('concrete_floor_worn_001', 2.2, tint=(0.55, 0.57, 0.58))
     edge = dc.noisy('broken', (0.12, 0.11, 0.1), (0.36, 0.33, 0.3), scale=12, bump=0.8)
     soil = dc.pbr('brown_mud_rocks_01', 1.2, tint=(0.9, 0.7, 0.5))
-    sets.shaft(hx, hy, s, 1.7, soil, energy=0)
+    sets.shaft(hx, hy, s, 1.7, soil, energy=0, ladder=False)      # no ladder: it must not poke through before the break
     warm = dc.light('point', (hx, hy, -0.7), 0.0, lin('#ffa04a'), size=0.08, vol=4)
     beam = dc.light('spot', (hx + 0.1, hy, -0.9), 0.0, lin('#fff0d0'), size=0.03, spot=34, target=(hx - 0.1, hy + 0.5, 3.0), vol=6)
     pieces = []
@@ -429,15 +429,24 @@ def s_break(S):
     for i in range(n):
         for j in range(n):
             c = dc.box((s / n * 1.02, s / n * 1.02, 0.1), (hx - s / 2 + (i + 0.5) * s / n, hy - s / 2 + (j + 0.5) * s / n, -0.05), conc, name='slabpiece')
-            dc.lumpy(c, 0.045, scale=11, sub=3, seed=i * 4 + j)
+            dc.lumpy(c, 0.016, scale=9, sub=3, seed=i * 4 + j)
+            for f in c.data.polygons:
+                f.use_smooth = False                               # broken concrete, not cushions
             d = Vector((c.location.x - hx, c.location.y - hy, 0))
             vel = d * r.uniform(2.5, 4.5) + Vector((r.uniform(-.3, .3), r.uniform(-.3, .3), r.uniform(1.6, 3.6)))
             pieces.append((c, Vector(c.location), vel, Vector((r.uniform(-7, 7), r.uniform(-7, 7), r.uniform(-7, 7)))))
     bits = props.rubble((hx, hy, -0.05), 0.5, 0.5, 80, (0.015, 0.06), edge, 6)
     bitv = [(o, Vector(o.location), Vector(((o.location.x - hx) * r.uniform(2, 5), (o.location.y - hy) * r.uniform(2, 5), r.uniform(1.0, 4.0)))) for o in bits]
 
+    plate = dc.box((s * 1.03, s * 1.03, 0.02), (hx, hy, -0.008), conc, name='intact')   # the whole floor until the hit
+    hit_fr = S.f(hit)
+    dc.visible(plate, 1, True); dc.visible(plate, hit_fr, False)
+    for c, *_ in pieces:
+        dc.visible(c, 1, False); dc.visible(c, hit_fr, True)
+
     def fn(t, fr):
         d = t - hit
+        plate.location.z = -0.008 + 0.006 * max(0, 1 + d * 2.5) * abs(math.sin(t * 55)); plate.keyframe_insert('location', frame=fr)
         for c, p0, vel, spin in pieces:
             if d <= 0:
                 jig = 0.008 * max(0, 1 + d * 2.5) * math.sin(t * 60 + p0.x * 30)
@@ -461,7 +470,7 @@ def s_break(S):
     a.act(S, lambda t: P.stand((hx, hy + 0.05, -2.15 + 1.02 * dc.ease((t - hit - 0.3) / 1.0)), yaw=math.radians(-12), head=(-8, 18 * math.sin(t * 2)), lean=4,
                                hands=lambda tt: [Vector((0.42, -0.3, 1.45)), Vector((-0.42, -0.3, 1.45))])(t))
     props.headlamp(a, energy=30, beam=False)
-    dc.light('area', (2.4, -2.2, 1.6), 45, lin('#ff9a50'), size=1.0, target=(0, -0.3, 0.2))
+    dc.light('area', (2.4, -2.2, 1.6), 85, lin('#ffd2b0'), size=1.0, target=(0, -0.3, 0.2))
     dc.haze((0, 0, 1.2), (8.8, 7.6, 3.0), 0.03)
     props.dust(S, (0, -0.3, 0.6), (1.8, 1.8, 1.6), 260, r=0.004, speed=0.1)
     dc.camera(S, [(0, (1.9, -2.6, 0.55), (0.0, -0.25, 0.25), 32), (None, (1.45, -2.25, 1.0), (0.0, -0.25, 0.35), 34)], fstop=1.4, focus=(0, -0.4, 0.3), shake=0.012)
