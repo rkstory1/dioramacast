@@ -559,7 +559,7 @@ def s_sum(S):
     props.dust(S, (0, 0.5, 0.7), (4, 2, 1.2), 200, r=0.003, speed=0.04)
     dc.world((0.001, 0.004, 0.006))
     dc.camera(S, [(0, (-1.5, -1.7, 0.28), (-0.2, 0.4, 0.22), 30), (None, (0.5, -2.75, 1.6), (0.0, 0.6, 0.25), 32)], fstop=0.8, focus=(0, 0.1, 0.2))
-    S.label('money', 'R$ 164,755,150', 'the Central Bank\'s own count', at=0.05, count=min(1.6, S.dur * 0.6), pos=[0.5, 0.24], value=164755150)
+    S.label('money', 'R$ 164,755,150', 'gone in one weekend', at=0.05, count=min(1.6, S.dur * 0.6), pos=[0.5, 0.24], value=164755150)
 
 
 # ================================================================ 26. gone
@@ -736,7 +736,7 @@ def s_inside(S):
         torch.rotation_euler = (tgt - torch.location).to_track_quat('-Z', 'Y').to_euler(); torch.keyframe_insert('rotation_euler', frame=fr)
     S.every(sweep)
     dc.light('point', (2.5, -3.0, 2.2), 130, lin('#1f4cff'), size=0.2, vol=2)
-    dc.light('point', (-4.5, 1.8, 2.0), 110, lin('#ff1c10'), size=0.2, vol=2)
+    dc.light('point', (-5.2, 3.3, 2.0), 170, lin('#ff1c10'), size=0.2, vol=2)
     dc.light('area', (-2.5, -2.5, 2.8), 30, lin('#7fc0e0'), size=1.5, target=(-1.5, 0, 0.8))
     dc.haze((-1.5, -0.5, 1.2), (6, 5, 2.6), 0.035)
     dc.world((0.002, 0.012, 0.022), 1.0, horizon=(0.02, 0.07, 0.1))
@@ -746,6 +746,9 @@ def s_inside(S):
 # ================================================================ 33. three months
 def s_three_months(S):
     g = _cut(S, house_x=8.0, bank_x=30.0)
+    for o in dc.bpy.data.objects:          # the bank's name would be cut in half by this framing
+        if o.type == 'FONT' and o.data.body == 'BANCO CENTRAL':
+            o.hide_render = True
     a = man(0); a.act(S, P.crawl([(14.0, 0.42, g['zb']), (40, 0.42, g['zb'])], speed=0.45))
     dc.haze((18, 3, 3), (60, 14, 9), 0.006)
     props.rain(S, (18, -1, 6), (50, 8, 12), 1800, length=0.55, speed=11, radius=0.006, strength=0.35)
