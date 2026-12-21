@@ -80,7 +80,7 @@ Whooshes on cuts and thuds under labels are added by themselves.
 ```bash
 nohup ./dc film > out/film.log 2>&1 &      # frames (resumable), sound, grade, 1080p, phone copy, flash check
 ```
-Time one shot first and tell the user how long the whole film will take. A shot whose own code or length changed renders
+A 70 s film is about 2,100 frames: roughly 1.5 to 2.5 hours on an M2 Pro Mac mini. Time one shot first and tell the user. A shot whose own code or length changed renders
 again; after changing a shared helper, delete that shot's folder in `out/frames`. Then watch the file (contact sheet of the
 final frames, and the sound), and write `upload.md`: title, description with the sources, chapters, and the credits:
 "Map data (c) OpenStreetMap contributors" (needed when a city or address came from OpenStreetMap), Natural Earth, Poly Haven
