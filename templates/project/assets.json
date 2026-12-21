@@ -1,0 +1,5 @@
+{
+ "models": ["wooden_crate_01", "rusted_spade_01", "hand_truck", "portable_generator", "security_camera_01"],
+ "textures": ["concrete_floor_worn_001", "concrete_wall_004", "brown_mud_rocks_01", "painted_plaster_wall", "wood_planks_dirt", "asphalt_02", "concrete_pavement", "clay_roof_tiles", "plywood"],
+ "hdris": []
+}

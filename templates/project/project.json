@@ -1,0 +1,10 @@
+{
+ "title": "Working title",
+ "lead": 0.4,
+ "tail": 2.2,
+ "voice": {"voice_id": "", "model": "eleven_v3"},
+ "music_lufs": -27,
+ "music": [{"from": 0, "mood": "dark"}],
+ "beds": [{"name": "rain", "from": 0, "db": -28}],
+ "sfx": [{"at": 0.05, "name": "boom", "db": -10}]
+}

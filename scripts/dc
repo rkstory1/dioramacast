@@ -1,0 +1,27 @@
+#!/bin/bash
+# the one command inside a film folder (setup.sh new puts a ./dc there):
+#   ./dc voice [--estimate]     voice/script.txt -> voice/voice.mp3 (ElevenLabs API; the connector is the other way)
+#   ./dc say                    a free placeholder voice with the Mac's own speech, to time a plan before paying
+#   ./dc align                  voice -> timeline.json (every word timed)
+#   ./dc fetch [list assets.json | maps | osm data/osm.json LAT LON R | geocode "..." | search WORD]
+#   ./dc stills [AT] [SHOT...]  look stills (AT 0..1 inside each shot, default 0.6), then a graded contact sheet
+#   ./dc render [SHOT...]       full frames, resumable
+#   ./dc film                   render + sound + grade + phone copy
+#   ./dc sound | finish         one of those steps alone
+D="SKILLDIR"; P="$(cd "$(dirname "$0")" && pwd)"; H="${DIORAMACAST_HOME:-$HOME/.dioramacast}"; PY="$H/venv/bin/python"
+cmd="$1"; shift
+case "$cmd" in
+  voice) "$PY" "$D/scripts/tts.py" "$P" "$@";;
+  say) say -v "${SAY_VOICE:-Daniel}" -r 165 -o "$P/voice/say.aiff" -f "$P/voice/script.txt" && ffmpeg -v error -y -i "$P/voice/say.aiff" "$P/voice/voice.mp3" && rm "$P/voice/say.aiff" && echo "placeholder voice made: run ./dc align";;
+  align) "$PY" "$D/scripts/align.py" "$P";;
+  fetch) cd "$P" && "$PY" "$D/scripts/fetch.py" "$@";;
+  stills)
+    AT="${1:-0.6}"; [ $# -gt 0 ] && shift
+    "$D/scripts/stills.sh" "$P" 50 "$AT" "$@" || exit 1
+    "$PY" "$D/scripts/finish.py" "$P" --stills >/dev/null && "$PY" "$D/scripts/sheet.py" "$P/out/look" "$P/out/sheet";;
+  render) "$D/scripts/render.sh" "$P" "$@";;
+  sound) "$PY" "$D/scripts/sound.py" "$P";;
+  finish) "$PY" "$D/scripts/finish.py" "$P" "$@";;
+  film) "$D/scripts/film.sh" "$P";;
+  *) sed -n '2,11p' "$0";;
+esac

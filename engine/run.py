@@ -2,7 +2,7 @@
   blender -b -P engine/run.py -- PROJECT SHOT [--stills 0.5,1.5 | --frames] [--scale 100] [--samples 16]
 PROJECT holds timeline.json and shots.py. Frames go to out/frames/SHOT/, stills to out/stills/. Frames already on
 disk are skipped, so a stopped render continues where it was."""
-import bpy, importlib.util, json, os, sys, time
+import bpy, hashlib, importlib.util, inspect, json, os, shutil, sys, time
 ENG = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ENG)
 import dc
@@ -58,7 +58,14 @@ def main():
             T = time.time(); bpy.ops.render.render(write_still=True)
             print('STILL', scene.render.filepath, round(time.time() - T, 1), 's', flush=True)
     else:
-        d = os.path.join(project, 'out', 'frames', sid); os.makedirs(d, exist_ok=True)
+        d = os.path.join(project, 'out', 'frames', sid)
+        # a shot whose code or length changed is rendered again from the start (changes to shared helpers: delete its folder)
+        key = hashlib.sha1(f'{inspect.getsource(fn)}{S.n}{scale}'.encode()).hexdigest()
+        kf = os.path.join(d, '.key')
+        if os.path.exists(kf) and open(kf).read() != key:
+            shutil.rmtree(d)
+        os.makedirs(d, exist_ok=True)
+        open(kf, 'w').write(key)
         done = 0
         T = time.time()
         for fr in range(1, S.n + 1):

@@ -181,7 +181,7 @@ def dust(S, center, size, n=250, r=0.004, speed=0.03, col=(1.0, 0.8, 0.55), stre
     S.every(fn)
 
 
-def rain(S, center, size, n=1500, length=0.35, speed=9.0, radius=0.0035, wind=0.08, strength=0.55, seed=3):
+def rain(S, center, size, n=1500, length=0.35, speed=9.0, radius=0.0035, wind=0.08, strength=0.3, seed=3):
     """falling streaks in a box (center, size). Three layers of one mesh, each wrapping around."""
     rnd = random.Random(seed)
     m = dc.mat(f'rain{strength}', (0.0, 0.0, 0.0), 1, emit=(0.55, 0.72, 0.9), es=strength, alpha=0.5, spec=0)
