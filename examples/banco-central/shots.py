@@ -267,7 +267,7 @@ def s_depth(S):
         line.keyframe_insert('scale', frame=fr); line.keyframe_insert('location', frame=fr)
     S.every(fn)
     dc.camera(S, [(0, (7.4, -12.5, -0.6), (6.2, 0, -1.7), 40), (None, (5.6, -10.5, -1.8), (5.4, 0, -2.3), 42)], fstop=0.8, focus=(x, 0, -2))
-    S.label('big', '4 m', 'below the street', at=0.4, pos=[0.73, 0.55])
+    S.label('big', '4 m', 'below the street', at=0.12, pos=[0.74, 0.3])
 
 
 # ================================================================ 15. barely wider than shoulders

@@ -255,12 +255,12 @@ def spade(pick=False):
 
 
 def headlamp(person, on=True, energy=18, beam=True):
-    cap = dc.sphere(0.115, (0, 0, 0), dc.mat('helmet', (0.5, 0.28, 0.02), 0.35), seg=20, scale=(1, 1.12, 0.72))
+    cap = dc.sphere(0.102, (0, 0, 0), dc.mat('helmet', (0.16, 0.09, 0.012), 0.55), seg=20, scale=(1, 1.14, 0.66))
     head = person.rig.data.bones['head']
-    person.on_bone(cap, 'head', (0, -0.005, 0.15))
-    cap.scale = (1, 1.12, 0.72)
-    l = dc.sphere(0.022, (0, 0, 0), dc.glow('headbulb', (1.0, 0.85, 0.6), 30 if on else 0.1), seg=8)
-    person.on_bone(l, 'head', (0, -0.14, 0.14))
+    person.on_bone(cap, 'head', (0, -0.012, 0.135))
+    cap.scale = (1, 1.14, 0.66)
+    l = dc.sphere(0.015, (0, 0, 0), dc.glow('headbulb', (1.0, 0.85, 0.6), 14 if on else 0.1), seg=8)
+    person.on_bone(l, 'head', (0, -0.132, 0.13))
     if on and beam:
         s = dc.light('spot', (0, 0, 0), energy, (1.0, 0.82, 0.58), size=0.03, spot=60, blend=0.7, vol=2.0)
         person.on_bone(s, 'head', (0, -0.18, 0.14))
