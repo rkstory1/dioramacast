@@ -28,6 +28,7 @@ Researched 21 December 2026. Own research, own script, own shots and models.
 | Lit, ventilated, lined, timber supports | WIKI |
 | About 80 m long | OPOVO, GAZETA, WIKI (some reports say 75 m) |
 | Under Avenida Dom Manuel | RC, WIKI |
+| "One of the busiest avenues in the city" (a description, no number) | OPOVO 2025 (https://mais.opovo.com.br/reportagens-especiais/assalto-banco-central-fortaleza/2025/08/05/furto-ao-banco-central-20-anos-depois-a-poeira-do-tunel-ainda-paira-no-ar.html): a densely built area with heavy traffic. The wording is a little stronger than that source |
 | Used R$50 notes waiting to be destroyed, more than three tonnes | OPOVO, RC |
 | R$ 164,755,150 (spoken "a hundred and sixty-four million") | OPOVO, GAZETA (R$164.8m) |
 | Days later they buy a row of cars at once and pay in cash in R$50 notes | WIKI (ten cars), JCNET (eleven). The count differs, so the film says "a whole row of cars" |
@@ -46,3 +47,17 @@ Researched 21 December 2026. Own research, own script, own shots and models.
 
 Map data (c) OpenStreetMap contributors (ODbL). Country and state shapes: Natural Earth (public domain).
 Models and textures: Poly Haven (CC0). Characters: MPFB / MakeHuman (CC0).
+
+## Assets and licences used in this film
+
+| asset | from | licence |
+| --- | --- | --- |
+| models: steel_frame_shelves_01, wooden_crate_01, cement_bag, compost_bags, wooden_ladder, hand_truck, caged_hanging_light, hanging_industrial_lamp, security_camera_01, rusted_spade_01, metal_office_desk, painted_wooden_chair_01, cardboard_box_01, covered_car, street_lamp_01, ceiling_fan, portable_generator, vintage_suitcase, plastic_crate_01, desk_lamp_arm_01, wall_clock, potted_plant_01, concrete_road_barrier, old_tyre, industrial_wall_lamp, modular_airduct_circular_01 | polyhaven.com | CC0 |
+| textures: concrete_floor_worn_001, concrete_wall_004, brown_mud_rocks_01, excavated_soil_wall, red_laterite_soil_stones, painted_plaster_wall, wood_planks_dirt, metal_plate, asphalt_02, concrete_pavement, brick_wall_001, clay_roof_tiles, plywood | polyhaven.com | CC0 |
+| people: bodies, skins, hair, casual suits, shoes | MPFB add-on with MakeHuman system and skin packs | CC0 assets (the MPFB add-on itself is GPL and is not shipped) |
+| country and state shapes | Natural Earth | public domain |
+| streets, building outlines, two addresses | OpenStreetMap | ODbL, credit required |
+| banknotes, vehicles, tools, rooms, tunnel, vault, rain, dust, labels | built in code | this project |
+| music and sound effects | generated in code (scripts/sound.py) | this project |
+| narration | ElevenLabs, voice "Adrian - Cinematic History Storyteller", model eleven_v4, one take, 538.5 credits | ElevenLabs terms of the account |
+| label fonts | DIN Condensed, DIN Alternate, SF Mono as shipped with macOS | used in rendered pictures only |
