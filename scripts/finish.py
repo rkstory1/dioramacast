@@ -3,7 +3,7 @@ look and fades, then ffmpeg.
   finish.py PROJECT              out/frames -> out/picture.mp4
   finish.py PROJECT --stills     out/stills/SHOT_NN.png -> out/look/SHOT_NN.png  (same look, for judging)
   finish.py PROJECT --from 3 --to 9   (seconds) only that part, -> out/part.mp4"""
-import glob, json, math, os, random, subprocess, sys
+import glob, json, math, os, random, re, subprocess, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import numpy as np
 
@@ -211,11 +211,27 @@ def draw_label(img, L, t, seed):
         n = int(L['value'] * u)
         f = font(BIG, 230)
         full = text
-        shown = full if u >= 0.999 else f'R$ {n:,}'
+        shown = full if u >= 0.999 else f"{re.match(r'[^0-9]*', full).group(0)}{n:,}"
         soft_text(img, x, y, shown, f, GOLD, a, track=4, shadow=26)
         if sub:
             im2, w2 = strip(sub.upper(), 50, seed=seed)
             put(img, im2, x, y + 150, min(1.0, max(0, d - 0.3) / 0.2), angle=-0.8)
+    elif kind == 'card':
+        # an evidence card: heading in text, one line per '|' in sub
+        lines = [s for s in sub.split('|') if s]
+        hf, lf = font(BIG, 86), font(MID, 44)
+        w = int(max([tracked_w(hf, text, 4)] + [tw(lf, s) for s in lines]) + 90)
+        h = 150 + 62 * len(lines)
+        im, pad = paper(w, h, seed)
+        dr = ImageDraw.Draw(im)
+        dr.rectangle((pad + 40, pad + 30, pad + 190, pad + 42), fill=RED + (255,))
+        tracked(dr, (pad + 40, pad + 54), text, hf, INK + (255,), 4)
+        for n, line in enumerate(lines):
+            if d > 0.25 + 0.2 * n:
+                dr.text((pad + 42, pad + 150 + 62 * n), line, font=lf, fill=INK + (255,))
+        x = min(max(x, w / 2 + 60), W - w / 2 - 60)
+        y = min(max(y, h / 2 + 60), H - h / 2 - 60)
+        put(img, im, x, y + (1 - k) * 60, a, angle=-2.2)
     elif kind == 'title':
         dim = Image.new('RGBA', (W, H), (0, 0, 0, int(95 * min(1, d / 0.4))))
         img.paste(dim, (0, 0), dim)
@@ -226,7 +242,8 @@ def draw_label(img, L, t, seed):
 
 
 # ------------------------------------------------------------ effects
-def cctv(img, name, t):
+def cctv(img, name, t, clock='', note=''):
+    """clock: 'DD/MM/YYYY  HH:MM' as the story has it; note: a red line bottom right"""
     a = np.asarray(img).astype(np.float32)
     lum = a @ np.array([0.3, 0.6, 0.1], np.float32)
     g = np.stack([lum * 0.72, lum * 1.02, lum * 0.93], -1) * 1.12 + 6
@@ -246,9 +263,10 @@ def cctv(img, name, t):
     if int(t * 2) % 2 == 0:
         d.ellipse((W - 330, 102, W - 298, 134), fill=(235, 40, 30))
     d.text((W - 280, 92), 'LIVE', font=f, fill=(240, 250, 245))
-    s = 2 + int(t * 1.0)
-    d.text((100, H - 140), f'06/08/2005  03:14:{s:02d}', font=f, fill=(240, 250, 245))
-    d.text((W - 560, H - 140), 'NOT RECORDING', font=f, fill=(255, 90, 70))
+    if clock:
+        d.text((100, H - 140), f'{clock}:{2 + int(t):02d}', font=f, fill=(240, 250, 245))
+    if note:
+        d.text((W - 100 - f.getlength(note), H - 140), note, font=f, fill=(255, 90, 70))
     return img
 
 
@@ -259,7 +277,7 @@ def compose(img, meta, t, grade, i):
     img = grade(img.convert('RGB'), i)
     fx = meta.get('fx') or {}
     if 'cctv' in fx:
-        img = cctv(img, fx['cctv'], t)
+        img = cctv(img, fx['cctv'], t, fx.get('cctv_time', ''), fx.get('cctv_note', ''))
     for n, L in enumerate(meta['labels']):
         draw_label(img, L, t, seed=len(L['text']) * 7 + n)
     dur = meta['t1'] - meta['t0']

@@ -8,8 +8,8 @@ scene from nothing, so any shot can be rendered alone. It lasts until the next s
   `'vault floor'`, `'grass+0.4'`, a number of seconds, or `None` for the end.
 - `S.label(kind, text, sub='', at=0.0, until=None, pos=[x, y])`, drawn in 2D after rendering:
   `date` (torn strip bottom left), `tag`, `pin`, `stamp` (red), `big` (huge type), `counter` (`start`, `suffix`, `count`),
-  `money` (`value`, `count`), `title` (end card).
-- `S.fx = dict(fade_in=0.25)`, `fade_out=0.6`, `cctv='CAM 02'`.
+  `money` (`value`, `count`), `card` (evidence card: heading, `sub` lines split by `|`), `title` (end card).
+- `S.fx = dict(fade_in=0.25)`, `fade_out=0.6`, `cctv='CAM 02'` (with `cctv_time`, `cctv_note`).
 - `S.every(fn(t, frame))` runs for every frame: set values and `keyframe_insert` them.
 
 ## dc (scene, things, light, camera)

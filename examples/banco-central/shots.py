@@ -110,7 +110,7 @@ def s_cctv(S):
     sets.vault(hole=(0, -0.3, 0.95), empty=False, lit='work')
     dc.asset('security_camera_01', (-4.3, -1.8, 2.9), turn=60, width=0.45)
     dc.camera(S, [(0, (3.9, -3.7, 3.45), (-0.5, 0.6, 0.45), 20), (None, (3.9, -3.7, 3.45), (0.4, 0.7, 0.4), 21)], shake=0.0006)
-    S.fx = dict(cctv='VAULT CAM 02')
+    S.fx = dict(cctv='VAULT CAM 02', cctv_time='06/08/2005  03:14', cctv_note='NOT RECORDING')
     S.label('stamp', 'NO ALARM', '', at='alarm')
 
 
