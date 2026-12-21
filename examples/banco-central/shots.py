@@ -47,7 +47,7 @@ def s_hole(S):
     dc.camera(S, [(0, (1.9, -3.5, 2.55), (-0.1, -0.05, 0.1), 32), (None, (0.55, -1.9, 1.2), (0.0, -0.2, -0.15), 36)], fstop=1.6,
               focus=(0, -0.6, 0.0))
     S.label('date', 'MONDAY 8 AUGUST 2005', 'FORTALEZA, BRAZIL', at=0.5)
-    S.fx = dict(fade_in=0.25)
+    S.fx = dict()  # no fade in: the first frame is the thumbnail of the film
 
 
 # ================================================================ 2. map
