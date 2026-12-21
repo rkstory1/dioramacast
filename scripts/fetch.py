@@ -82,8 +82,25 @@ def main():
         out, lat, lon, rad = args[0], float(args[1]), float(args[2]), int(args[3])
         a = f'(around:{rad},{lat},{lon})'
         q = f'[out:json][timeout:90];(way{a}["building"];way{a}["highway"];node{a}["natural"="tree"];);out body geom;'
-        curl('https://overpass-api.de/api/interpreter', out, data='data=' + q)
-        d = json.load(open(out))
+        # the main Overpass server is often busy: try each mirror, twice, with a pause
+        import time
+        d = None
+        for rnd in range(2):
+            for url in ('https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter',
+                        'https://overpass.private.coffee/api/interpreter'):
+                try:
+                    curl(url, out, data='data=' + q)
+                    d = json.load(open(out))
+                    if d.get('elements'):
+                        break
+                    d = None
+                except Exception as e:   # busy, timed out, not JSON
+                    print('no answer from', url.split('/')[2], '-', type(e).__name__, flush=True)
+            if d:
+                break
+            time.sleep(20)
+        if not d:
+            raise SystemExit('OpenStreetMap servers did not answer. Try again in a few minutes, or use a smaller radius.')
         d['centre'] = [lat, lon]; d['licence'] = '(c) OpenStreetMap contributors, ODbL 1.0'
         json.dump(d, open(out, 'w'))
         print('ok', len(d['elements']), 'elements ->', out)

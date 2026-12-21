@@ -117,7 +117,7 @@ def vault(hole=(0.0, -0.3, 0.9), money=True, empty=False, lit='work', door=True,
     return dict(hole=Vector((hole[0], hole[1], 0)) if hole else Vector((0, 0, 0)), door=Vector((0, 3.85, 1.45)))
 
 
-def street_front(night=True, sign=('PS GRAMA SINTÉTICA', 'natural e sintética'), with_sign=True, wet=True, rolls=True, seed=3):
+def street_front(night=True, sign=('SHOP', ''), with_sign=True, wet=True, rolls=True, seed=3):
     """a one storey shop house with a door and a sign, its neighbours, a pavement and a road. Front faces -Y at y=0."""
     r = random.Random(seed)
     road = dc.wet() if (wet and night) else dc.pbr('asphalt_02', 3.0, tint=(0.7, 0.68, 0.66))
@@ -295,7 +295,7 @@ def tunnel(length=30.0, width=0.95, height=1.0, lamp_every=3.0, lit_from=0.0, du
 
 
 def cutaway(x0=-4.0, x1=44.0, depth=4.2, house_x=0.0, bank_x=36.0, night=True, tunnel_to=None, lamps=True, seed=8,
-            vault_room=True, avenue=(13.0, 27.0), tunnel_h=1.15):
+            vault_room=True, avenue=(13.0, 27.0), tunnel_h=1.15, bank_name='BANK', house_sign=''):
     """the ground cut open, seen from -Y: street, houses and the bank above, soil strata and the tunnel below.
     1 unit = 1 m, the drawing is compressed along x. Returns positions; tunnel floor is at z = -depth."""
     r = random.Random(seed)
@@ -403,7 +403,8 @@ def cutaway(x0=-4.0, x1=44.0, depth=4.2, house_x=0.0, bank_x=36.0, night=True, t
             x += w
     # the rented house
     house(house_x, 3.2, 4.6, 3.3, '#e8a04c', 1.0)
-    props.sign('GRAMA SINTÉTICA', '', (house_x, 1.62, 2.55), w=3.6, h=0.55)
+    if house_sign:
+        props.sign(house_sign, '', (house_x, 1.62, 2.55), w=3.6, h=0.55)
     for k in range(3):
         props.turf_roll((house_x - 1.6 + k * 0.36, 1.2, 0), r=0.16, w=1.1, lying=False)
     dc.light('point', (house_x, 0.9, 1.6), 60, dc.lin('#ffa648'), size=0.3)
@@ -417,7 +418,7 @@ def cutaway(x0=-4.0, x1=44.0, depth=4.2, house_x=0.0, bank_x=36.0, night=True, t
         dc.box((0.28, 0.5, 8.2), (x - 0.55, 2.85, 4.4), bank)
         for z in (1.5, 3.6, 5.7, 7.8):
             dc.box((0.72, 0.06, 1.35), (x, 2.98, z), dc.glow('bank-win', dc.lin('#9fdcff'), 1.3) if (i * 7 + int(z)) % 5 == 0 else dark)
-    dc.text('BANCO CENTRAL', (bx0 + bw / 2, 2.5, 9.65), 1.05, dc.glow('bank-name', dc.lin('#f2e6c8'), 3.0))
+    dc.text(bank_name, (bx0 + bw / 2, 2.5, 9.65), 1.05, dc.glow('bank-name', dc.lin('#f2e6c8'), 3.0))
     # the vault under the bank floor
     if vault_room:
         steel = dc.mat('cut-vault', (0.2, 0.24, 0.27), 0.4, metal=0.8)

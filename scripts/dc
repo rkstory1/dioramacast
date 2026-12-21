@@ -12,13 +12,19 @@ D="SKILLDIR"; P="$(cd "$(dirname "$0")" && pwd)"; H="${DIORAMACAST_HOME:-$HOME/.
 cmd="$1"; shift
 case "$cmd" in
   voice) "$PY" "$D/scripts/tts.py" "$P" "$@";;
-  say) say -v "${SAY_VOICE:-Daniel}" -r 165 -o "$P/voice/say.aiff" -f "$P/voice/script.txt" && ffmpeg -v error -y -i "$P/voice/say.aiff" "$P/voice/voice.mp3" && rm "$P/voice/say.aiff" && echo "placeholder voice made: run ./dc align";;
+  say) if [ -e "$P/voice/voice.mp3" ]; then echo "voice/voice.mp3 already exists (it may be a paid take). Not touching it. Move it away first if you really want the placeholder."; exit 1; fi
+       say -v "${SAY_VOICE:-Daniel}" -r 165 -o "$P/voice/say.aiff" -f "$P/voice/script.txt" && ffmpeg -v error -y -i "$P/voice/say.aiff" "$P/voice/voice.mp3" && rm "$P/voice/say.aiff" && echo "placeholder voice made: run ./dc align";;
   align) "$PY" "$D/scripts/align.py" "$P";;
   fetch) cd "$P" && "$PY" "$D/scripts/fetch.py" "$@";;
   stills)
     AT="${1:-0.6}"; [ $# -gt 0 ] && shift
+    # old stills of the shots about to be redone are removed, and the sheets show only this run
+    if [ $# -gt 0 ]; then for s in "$@"; do rm -f "$P"/out/stills/${s}_*.png "$P"/out/look/${s}_*.png; done
+    else rm -f "$P"/out/stills/*.png "$P"/out/look/*.png "$P"/out/sheet-*.jpg; fi
     "$D/scripts/stills.sh" "$P" 50 "$AT" "$@" || exit 1
-    "$PY" "$D/scripts/finish.py" "$P" --stills >/dev/null && "$PY" "$D/scripts/sheet.py" "$P/out/look" "$P/out/sheet";;
+    "$PY" "$D/scripts/finish.py" "$P" --stills >/dev/null || exit 1
+    if [ $# -gt 0 ]; then FILES=(); for s in "$@"; do FILES+=("$P"/out/look/${s}_*.png); done; "$PY" "$D/scripts/sheet.py" "$P/out/sheet-named.jpg" "${FILES[@]}"
+    else "$PY" "$D/scripts/sheet.py" "$P/out/look" "$P/out/sheet"; fi;;
   render) "$D/scripts/render.sh" "$P" "$@";;
   sound) "$PY" "$D/scripts/sound.py" "$P";;
   finish) "$PY" "$D/scripts/finish.py" "$P" "$@";;

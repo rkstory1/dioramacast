@@ -4,7 +4,7 @@ D="$(cd "$(dirname "$0")/.." && pwd)"; P="$(cd "$1" && pwd)"; SC="${2:-50}"; AT=
 B="$(cat "${DIORAMACAST_HOME:-$HOME/.dioramacast}/blender" 2>/dev/null || cat "$HOME/.realcast/blender" 2>/dev/null || echo /Applications/Blender.app/Contents/MacOS/Blender)"
 PY="${DIORAMACAST_HOME:-$HOME/.dioramacast}/venv/bin/python"
 ALL="$*"
-[ -z "$ALL" ] && ALL="$(sed -n "s/^    ('\([0-9][0-9a-z_]*\)'.*/\1/p" "$P/shots.py")"
+[ -z "$ALL" ] && ALL="$(grep -oE "\('[0-9]{2}[a-z0-9_]*', " "$P/shots.py" | tr -d "(', ")"
 mkdir -p "$P/out/stills"
 for s in $ALL; do
   nice -n 5 "$B" -b -P "$D/engine/run.py" -- "$P" "$s" --stills "$AT" --scale "$SC" --samples 12 > "$P/out/stills/$s.log" 2>&1

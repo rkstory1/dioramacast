@@ -48,22 +48,30 @@ be something a camera can show. Open on the strangest picture, not on the backgr
 
 Say the cost first (about one credit a character). With the ElevenLabs connector: pick a documentary narrator, one take, save
 it as `voice/voice.mp3`. With an API key: put the voice id in `project.json` and run `./dc voice`. Own recording: save it as
-`voice/voice.mp3`. To time a plan before paying: `./dc say`. Then `./dc align` writes `timeline.json`. A paid take is never
+`voice/voice.mp3`. A take from the connector is handed over like this: read the run with `creative_get_flow_run_status`, which gives
+the audio URL, then `curl -L -o voice/voice.mp3 "URL"`, check it with `ffprobe` and report the credits used. To time a plan before
+paying: `./dc say` (a free Mac voice; it refuses to run while `voice/voice.mp3` exists, so a paid take is never overwritten). Then
+`./dc align` writes `timeline.json` and prints "heard differently" for things like "a hundred" against "100" or spelling variants:
+that is normal, the timing is still right. A paid take is never
 made again by itself.
 
 ## 5. Shot plan
 
-A table: number, cue (the spoken word it starts on), where, who does what, lens and move, label. A new shot every 2 to 4 s;
+A table in `plan.md` in the film folder (`setup.sh new` makes it): number, cue (the spoken word it starts on), where, who does what, lens and move, label. A new shot every 2 to 4 s;
 neighbours differ in lens, height and place; something moves in every one. Then write `shots.py` (read `references/engine.md`,
 copy from `examples/banco-central/shots.py`), add what it needs to `assets.json` and run `./dc fetch list assets.json`. Real
-streets: `./dc fetch geocode "address"`, then `./dc fetch osm data/osm.json LAT LON 330`.
+streets: `./dc fetch geocode "address"`, then `./dc fetch osm data/osm.json LAT LON 330` (it tries three OpenStreetMap servers).
+To light up one building: OpenStreetMap often has no name for it, so `city.name_nearest('data/osm.json', 'MY-BUILDING')` names the
+footprint nearest the geocoded point and returns a new file path; `City(path).build(special={'MY-BUILDING': (colour, height)})` then
+marks it and returns where it is. Ready sets are in `references/engine.md`; every argument of every function is in `references/api.md`.
 
 ## 6. Look stills (the gate that decides quality)
 
 ```bash
-./dc stills 0.6                 # every shot, then out/sheet-01.jpg ...
-./dc stills 0.05 ; ./dc stills 0.96
-./dc stills 0.6 07_tunnel       # one shot; full size in out/look/
+./dc stills 0.6                 # every shot (old stills are cleared), then out/sheet-01.jpg ...
+./dc stills 0.05 ; ./dc stills 0.96   # each run replaces the last: look at its sheets before the next
+./dc stills 0.6 07_tunnel       # only the named shots: sheet out/sheet-named.jpg, full size in out/look/
+# a counter label is still counting at a middle still: judge its final number in the film
 ```
 Read `references/lessons.md`, then judge every picture at full size, not only on the sheet. Fix and re-render until each shot
 passes: rich graded colour (warm against teal, one red accent), a clear subject, nothing cut off, labels readable on a phone,

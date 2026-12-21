@@ -58,7 +58,7 @@ def wheel(at, r=0.34, w=0.24, parent=None):
     return g
 
 
-def car(kind='sedan', col=None, at=(0, 0, 0), turn=0.0, lights=True, police=False, beams=False, parent=None, name='car'):
+def car(kind='sedan', col=None, at=(0, 0, 0), turn=0.0, lights=True, police=False, beams=False, parent=None, name='car', police_text='POLICE'):
     col = col if col is not None else dc.lin('#8a1d17')
     g = dc.group(name, at, rot=(0, 0, turn), parent=parent)
     body, glasshouse = PROFILES[kind]
@@ -108,7 +108,7 @@ def car(kind='sedan', col=None, at=(0, 0, 0), turn=0.0, lights=True, police=Fals
         la = dc.light('point', (-0.05, -0.45, top + 0.35), 250, (1, 0.02, 0.02), size=0.1, parent=g, shadow=False)
         lb = dc.light('point', (-0.05, 0.45, top + 0.35), 250, (0.03, 0.15, 1), size=0.1, parent=g, shadow=False)
         dc.box((3.3, 0.012, 0.2), (0, -W / 2 * 0.985, 0.72), dc.mat('pol-stripe', (0.75, 0.75, 0.72), 0.4), parent=g)
-        dc.text('POLÍCIA FEDERAL', (0, -W / 2 - 0.004, 0.72), 0.17, dc.mat('pol-ink', (0.005, 0.01, 0.05), 0.5), parent=g)
+        dc.text(police_text, (0, -W / 2 - 0.004, 0.72), 0.17, dc.mat('pol-ink', (0.005, 0.01, 0.05), 0.5), parent=g)
         g['police'] = [a.name, b.name, la.name, lb.name]
     return g
 

@@ -2,7 +2,7 @@
 from its start. Read references/engine.md, and copy shots from examples/banco-central/shots.py."""
 import math
 from mathutils import Vector
-import dc, people, props, sets, vehicles, city, maps
+import dc, people, props, sets, vehicles, city, maps, extras
 from dc import lin
 
 

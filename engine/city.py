@@ -263,3 +263,21 @@ class City:
         L.new(litw.outputs[0], es.inputs['Value']); L.new(es.outputs[0], b.inputs['Emission Strength'])
         dc._mats[name] = m
         return m
+
+
+def name_nearest(osm_json, name, lat=None, lon=None, out=None):
+    """OpenStreetMap often has no name on the building you mean. This gives the building footprint nearest to a point
+    (default: the file's centre, i.e. the geocoded address) the name you pass, writes a copy of the file and returns its
+    path. Then City(path).build(special={name: (colour, height)}) lights it and returns where it is."""
+    import json, math
+    d = json.load(open(osm_json))
+    lat0, lon0 = d['centre'] if lat is None else (lat, lon)
+
+    def dist(e):
+        g = e['geometry']
+        return math.hypot(sum(p['lat'] for p in g) / len(g) - lat0, (sum(p['lon'] for p in g) / len(g) - lon0) * math.cos(math.radians(lat0)))
+    best = min((e for e in d['elements'] if 'building' in e.get('tags', {}) and 'geometry' in e), key=dist)
+    best['tags']['name'] = name
+    out = out or osm_json.replace('.json', '_named.json')
+    json.dump(d, open(out, 'w'))
+    return out

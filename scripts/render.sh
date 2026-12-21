@@ -6,9 +6,13 @@ H="${DIORAMACAST_HOME:-$HOME/.dioramacast}"
 B="$(cat "$H/blender" 2>/dev/null || cat "$HOME/.realcast/blender" 2>/dev/null || echo /Applications/Blender.app/Contents/MacOS/Blender)"
 SC="${SCALE:-100}"; SM="${SAMPLES:-12}"
 ALL="$*"
-[ -z "$ALL" ] && ALL="$(sed -n "s/^    ('\([0-9][0-9a-z_]*\)'.*/\1/p" "$P/shots.py")"
+[ -z "$ALL" ] && ALL="$(grep -oE "\('[0-9]{2}[a-z0-9_]*', " "$P/shots.py" | tr -d "(', ")"
 mkdir -p "$P/out/frames"
 START=$(date +%s)
+# a heartbeat line a minute, so a long render never looks hung
+( while true; do sleep 60; n=$(find "$P/out/frames" -name 'f*.png' 2>/dev/null | wc -l | tr -d ' '); echo "... $n frames on disk, $(( ($(date +%s) - START) / 60 )) min"; done ) &
+BEAT=$!
+trap 'kill $BEAT 2>/dev/null' EXIT
 for s in $ALL; do
   for try in 1 2; do
     nice -n 5 "$B" -b -P "$D/engine/run.py" -- "$P" "$s" --scale "$SC" --samples "$SM" > "$P/out/frames/$s.log" 2>&1
@@ -18,4 +22,5 @@ for s in $ALL; do
   grep "^DONE" "$P/out/frames/$s.log" || { echo "FAIL $s"; grep -A12 Traceback "$P/out/frames/$s.log" | tail -8; }
   echo "elapsed $(( ($(date +%s) - START) / 60 )) min"
 done
+kill $BEAT 2>/dev/null
 echo ALLDONE

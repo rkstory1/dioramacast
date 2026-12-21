@@ -128,7 +128,7 @@ def s_door(S):
 # ================================================================ 7. from underneath
 def _cut(S, **kw):
     kw.setdefault('night', True)
-    g = sets.cutaway(**kw)
+    g = sets.cutaway(bank_name='BANCO CENTRAL', house_sign='GRAMA SINTÉTICA', **kw)
     sets.drive(S, g['cars'])
     return g
 
@@ -143,7 +143,7 @@ def s_underneath(S):
 
 # ================================================================ 8. the house, three months earlier
 def s_house(S):
-    g = sets.street_front(night=False)
+    g = sets.street_front(night=False, sign=('PS GRAMA SINTÉTICA', 'natural e sintética'))
     a = man(1); fn = P.walk([(-5.4, -1.5, 0.1), (-1.0, -1.5, 0.1), (-0.45, -1.05, 0.1), (-0.4, 1.0, 0.07)], speed=1.35)
     a.act(S, fn)
     b = man(3); b.act(S, P.walk([(5.6, -2.3, 0.1), (-7, -2.3, 0.1)], speed=1.2, phase=0.4))
@@ -197,7 +197,7 @@ def s_sign(S):
 
 # ================================================================ 11. they sell grass
 def s_grass(S):
-    g = sets.street_front(night=False)
+    g = sets.street_front(night=False, sign=('PS GRAMA SINTÉTICA', 'natural e sintética'))
     fn = P.walk([(-2.9, -1.35, 0.1), (-0.6, -1.3, 0.1), (-0.4, 1.4, 0.07)], speed=1.1, carry=True)
     a = man(0); a.act(S, fn)
     roll = props.turf_roll((0, 0, 0), r=0.16, w=1.05)
@@ -688,9 +688,9 @@ def s_police(S):
         o.data.energy *= 0.3
     bpy.context.scene.world.node_tree.nodes.get('Background').inputs[1].default_value = 0.45
     g, cars = vehicles.transporter(at=(-1.0, -1.2, 0))
-    car = vehicles.car('sedan', lin('#1a1f2b'), at=(8.2, -2.6, 0), turn=188, police=True, beams=True)
+    car = vehicles.car('sedan', lin('#1a1f2b'), at=(8.2, -2.6, 0), turn=188, police=True, police_text='POLÍCIA FEDERAL', beams=True)
     vehicles.flash(S, car)
-    car2 = vehicles.car('pickup', lin('#1a1f2b'), at=(-15.0, -2.2, 0), turn=-6, police=True)
+    car2 = vehicles.car('pickup', lin('#1a1f2b'), at=(-15.0, -2.2, 0), turn=-6, police=True, police_text='POLÍCIA FEDERAL')
     vehicles.flash(S, car2, rate=2.2)
     for i, (x, y, yaw, walk) in enumerate(((7.0, -5.0, -100, True), (-12.0, -4.4, 80, False))):
         p = P.Person(skin=['br1', 'br2'][i], outfit='male_casualsuit03', colour=lin('#0d1017'), hair='short04', name=f'police{i}')

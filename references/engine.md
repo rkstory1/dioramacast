@@ -31,6 +31,17 @@ Camera: `camera(S, [(t, pos, look, lens), ...], fstop, focus, shake, roll)`. Mot
 `headlamp`, `cap`, `sign(body, sub, at, w, h)`. `vehicles.car(kind 'sedan'|'hatch'|'pickup', colour, at, turn, police,
 beams)` faces +X; `flash` for police lights; `transporter(at)` a truck carrying cars.
 
+## neutral or story-specific?
+Neutral, text as a parameter: `sets.cutaway(bank_name=, house_sign=)`, `sets.street_front(sign=(title, sub))`,
+`vehicles.car(police_text=)`, everything in `extras`. Bank story shaped (use as a pattern, not as is): the vault with a
+round door, the tunnel, the work room with turf rolls and soil sacks.
+
+## extras (from the Antwerp test film, `import extras`)
+`bin_bag`, `bag_pile`, `slips` (paper), `notes` (invented banknotes), `bare_tree`, `wood(S, night, traffic)` (winter wood beside a
+motorway), `deposit_vault(open_frac, lit, swing=(t0, t1), S)` (safe deposit doors that swing open), `gem`, `gem_mat`, `gold_bar`,
+`sparkle`, `bars`, `cell(S, n)` (men behind bars), `facade(S, name, night, rain)` (office building from the street),
+`office(S, x, z)`. Every argument of every function is in `references/api.md` (made by `scripts/api.py`).
+
 ## ready sets (`sets`)
 `vault(hole, empty, lit='work'|'alarm'|'night', broken)`, `street_front(night, sign)`, `work_room(hole)`,
 `tunnel(length, width, height, lamp_every, face)`, `cutaway(house_x, bank_x, night)` (ground cut open: street above,
@@ -38,7 +49,9 @@ strata, tunnel below), `highway(S, scroll, bush_near)`, `floor_with_hole`, `shaf
 
 ## city and map
 `city.City('data/osm.json', radius).build(night, special={'Name in OSM': (colour, height)}, S=S)` returns the named
-buildings' centres; `.xy(lat, lon)` places anything on it. `maps.Map(centre=(lon, lat))`, `.build(country, highlight=(state,))`,
+buildings' centres; `.xy(lat, lon)` places anything on it. `maps.Map(centre=(lon, lat), flat=True)` (flat squeezes longitudes by cos(latitude): use it away from the equator),
+`.build(country, highlight=(state,), continents=('Europe',), near=(lon, lat, degrees), only=['Belgium', ...])` (default continents are the
+Americas and Africa; `near` draws everything within that many degrees; `only` names the neighbours),
 `.marker(S, lon, lat, t)`, `.route(S, [(lon, lat), (lon, lat)], t0, t1)`.
 
 The sets and names in the example come from a bank story; for another story, build new sets in `shots.py` from the same

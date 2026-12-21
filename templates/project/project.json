@@ -2,7 +2,7 @@
  "title": "Working title",
  "lead": 0.4,
  "tail": 2.2,
- "voice": {"voice_id": "", "model": "eleven_v3"},
+ "voice": {"voice_id": "", "model": "eleven_v4"},
  "music_lufs": -27,
  "music": [{"from": 0, "mood": "dark"}],
  "beds": [{"name": "rain", "from": 0, "db": -28}],

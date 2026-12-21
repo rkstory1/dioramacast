@@ -14,13 +14,16 @@ def _rings(geom):
 
 
 class Map:
-    def __init__(self, centre=(-52, -14)):
+    def __init__(self, centre=(-52, -14), flat=False):
+        """centre (lon, lat) is the middle of the picture. flat=True squeezes longitudes by cos(latitude), so far
+        from the equator (Europe, Asia) shapes are not stretched sideways."""
         self.c = centre
+        self.kx = math.cos(math.radians(centre[1])) if flat else 1.0
         self.countries = json.load(open(os.path.join(DIR, 'ne_50m_admin_0_countries.geojson')))['features']
         self.states = json.load(open(os.path.join(DIR, 'ne_50m_admin_1_states_provinces.geojson')))['features']
 
     def xy(self, lon, lat, z=0.0):
-        return Vector((lon - self.c[0], lat - self.c[1], z))
+        return Vector(((lon - self.c[0]) * self.kx, lat - self.c[1], z))
 
     def _plate(self, ring, z, h, top, side=None, line=None, lw=0.05):
         pts = [self.xy(x, y) for x, y in ring[:-1]]
@@ -47,7 +50,11 @@ class Map:
             sp.use_cyclic_u = True; cu.materials.append(line)
             dc.link(bpy.data.objects.new('coast', cu))
 
-    def build(self, country='Brazil', highlight=(), highlight_col=None, grid=True):
+    def build(self, country='Brazil', highlight=(), highlight_col=None, grid=True,
+              continents=('South America', 'Africa', 'North America'), near=None, only=None):
+        """country: the one drawn tall and green; highlight: its states or provinces to light up.
+        Which neighbours are drawn: `continents` (names as in Natural Earth: Europe, Asia, Oceania ...), or
+        near=(lon, lat, degrees) for every country within that reach of the point, or only=[country names]."""
         sea = dc.mat('map-sea', dc.lin('#06222b'), 0.35, spec=0.4)
         dc.box((600, 600, 1), (0, 0, -0.55), sea)
         if grid:
@@ -61,7 +68,15 @@ class Map:
         border = dc.glow('border', dc.lin('#9fc4b4'), 0.45)
         for f in self.countries:
             name = f['properties'].get('ADMIN')
-            if f['properties'].get('CONTINENT') not in ('South America', 'Africa', 'North America'):
+            if only is not None:
+                if name not in only and name != country:
+                    continue
+            elif near is not None:
+                xs = [p[0] for r in _rings(f['geometry']) for p in r]; ys = [p[1] for r in _rings(f['geometry']) for p in r]
+                if name != country and (max(xs) < near[0] - near[2] or min(xs) > near[0] + near[2]
+                                        or max(ys) < near[1] - near[2] or min(ys) > near[1] + near[2]):
+                    continue
+            elif f['properties'].get('CONTINENT') not in continents and name != country:
                 continue
             for ring in _rings(f['geometry']):
                 if name == country:
